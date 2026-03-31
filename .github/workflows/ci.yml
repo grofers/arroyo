@@ -51,7 +51,7 @@ jobs:
               args: [--frozen-lockfile, --strict-peer-dependencies]        
       - name: Install OpenAPI Generator
         run: |
-          pnpm install @openapitools/openapi-generator-cli -g
+          pnpm install @openapitools/openapi-generator-cli@2.31.0 -g --config.minimum-publish-age=30d --ignore-scripts
           cd crates/arroyo-openapi && openapi-generator-cli version
       - name: Setup Postgres
         run: |
@@ -91,7 +91,7 @@ jobs:
         run: cargo build --all-features
       - name: Validate API
         run: |
-          pnpm install --global ibm-openapi-validator
+          pnpm install --global ibm-openapi-validator@1.37.12 --config.minimum-publish-age=30d --ignore-scripts
           cd crates/arroyo-openapi
           lint-openapi --errors-only api-spec.json
       - name: Test
