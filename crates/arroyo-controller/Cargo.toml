@@ -22,7 +22,7 @@ tonic-reflection = {workspace = true}
 prost = "0.12"
 tokio = { version = "1", features = ["full"] }
 tokio-stream = "0.1.12"
-rand = "0.8"
+rand = "0.9"
 bincode = { version = "2.0.0-rc.3", features = ["serde"]}
 petgraph = {version = "0.6", features = ["serde-1"]}
 quote = "1"
